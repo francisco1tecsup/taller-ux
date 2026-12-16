@@ -4,21 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <title>App Notas</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
-    <h1>Mis notas</h1>
-    <input id="nota" placeholder="Escribe una nota">
-    <button onclick="agregar()">Agregar</button>
-    <ul id="lista"></ul>
-    <script>
-        function agregar() {
-            const texto = document.getElementById("nota").value;
-            const item = document.createElement("li");
-            item.textContent = texto;
-            document.getElementById("lista").appendChild(item);
-        }
-    </script>
+    <main class="contenedor">
+        <header class="encabezado">
+        <h1>Mis notas</h1>
+        <p class="descripcion">Registra tus ideas y consúltalas cuando las necesites.</p>
+        </header>
+        
+        <section class="tarjeta" aria-labelledby="titulo-nueva-nota">
+        <h2 id="titulo-nueva-nota">Insertar notas</h2>
+        <form id="formulario-nota" novalidate>
+            <label for="nota">Nota</label>
+            <input type="text" id="nota" name="nota" maxlength="250" placeholder="Escribe aquí tu nota" autocomplete="off" aria-describedby="ayuda-nota" required>
+            <p id="ayuda-nota" class="texto-ayuda">Nota entre 0 y 20</p>
+            <button class="boton boton-principal" type="submit">Agregar nota</button>
+        </form>
+        </section>
+
+        <section class="tarjeta" aria-labelledby="titulo-lista">
+        <div class="encabezado-lista">
+            <div>
+            <h2 id="titulo-lista">Mis notas guardadas</h2>
+            <p class="texto-ayuda">Tus notas aparecerán en esta sección.</p>
+            </div>
+            <span id="contador" class="contador" aria-label="Cantidad de notas">0</span>
+        </div>
+        <ul id="lista-notas" class="lista-notas"></ul>
+        <p id="estado-vacio" class="estado-vacio">Todavía no tienes notas. Agrega la primera.</p>
+        </section>
+
+        <div class="zona-mensajes">
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+        <button id="deshacer" class="boton boton-deshacer" type="button" hidden>
+            Deshacer eliminación
+        </button>
+        </div>
+    </main>
+    <script src="app.js"></script>
 </body>
 
 </html>
